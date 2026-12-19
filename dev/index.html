@@ -89,6 +89,15 @@ h2.big{font:400 clamp(52px,12vw,84px)/1.05 "Pinyon Script",cursive;margin:0;text
 .cdnote{font-style:italic;color:var(--soft);font-size:17px;margin:10px 0 0}
 .cue{display:block;margin:30px auto 0;font-style:italic;color:var(--soft);font-size:16px}
 .cue i{display:block;width:1px;height:36px;margin:8px auto 0;background:linear-gradient(var(--gold),transparent);animation:drip 2.2s ease-in-out infinite;transform-origin:top}
+/* minimal scroll cue, shown at the top of the page after the curtains open */
+#scrollHint{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom,0px));z-index:29;transform:translate(-50%,10px);opacity:0;pointer-events:none;
+ display:flex;align-items:center;gap:7px;height:32px;padding:0 13px 0 15px;border-radius:999px;border:1px solid #b48a4599;background:#fffaf2f2;cursor:pointer;color:var(--mar2);
+ box-shadow:0 8px 20px -12px #3a2326a0;transition:opacity .6s ease,transform .6s ease}
+#scrollHint.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#scrollHint span{font:600 11px/1 "Cormorant SC",serif;letter-spacing:.2em;color:var(--gold)}
+#scrollHint svg{width:13px;height:13px;animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(-2px);opacity:.55}50%{transform:translateY(3px);opacity:1}}
+@media (prefers-reduced-motion:reduce){#scrollHint svg{animation:none}}
 @keyframes drip{0%{transform:scaleY(0)}60%{transform:scaleY(1);opacity:1}100%{opacity:0}}
 
 /* ---------- welcome + petal photo ---------- */
@@ -247,6 +256,7 @@ footer p{margin:6px 0}
   </div>
 </div>
 
+<button id="scrollHint" type="button" aria-label="Scroll down to see more"><span>Scroll</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5l4 4 4-4"/></svg></button>
 <button id="music" aria-label="Play music" aria-pressed="false"><span class="bars"><i></i><i></i><i></i><i></i></span></button>
 
 <main>
@@ -458,6 +468,12 @@ $('#music').addEventListener('click',()=>au.paused?play():stop());
 let resume=false;
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!au.paused){stop();resume=true}else if(!document.hidden&&resume){resume=false;play()}});
 
+/* scroll cue: visible near the top once the curtains are open, gone after the first scroll */
+const cue=$('#scrollHint');
+const cueCheck=()=>{if(!gateOpen)return;cue.classList.toggle('on',scrollY<120)};
+addEventListener('scroll',cueCheck,{passive:true});
+cue.addEventListener('click',()=>{const y=scrollY+innerHeight*.85;lenis?lenis.scrollTo(y):scrollTo({top:y,behavior:reduce?'auto':'smooth'})});
+
 /* ================= 1. CLOTH CURTAINS ================= */
 let gateOpen=false;
 {
@@ -531,7 +547,7 @@ let gateOpen=false;
   setTimeout(burst,500);
   setTimeout(()=>{$('#gate').classList.add('up');document.body.classList.remove('locked');heroIn()},1700);
   setTimeout(finish,2800)};
- const finish=()=>{running=false;$('#gate').classList.add('gone');document.body.classList.remove('locked');gateOpen=true;startLenis();reveal()};
+ const finish=()=>{running=false;$('#gate').classList.add('gone');document.body.classList.remove('locked');gateOpen=true;startLenis();reveal();setTimeout(cueCheck,900)};
  $('#raise').addEventListener('click',openCurtain);
 }
 
