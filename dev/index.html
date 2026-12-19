@@ -373,12 +373,12 @@ const V={
 };
 /* times are India time */
 const EVENTS=[
- {id:'haldi',day:'Saturday · 23 January',name:'Haldi',sub:'The festivities begin',start:'2027-01-23T13:00',end:'2027-01-23T17:00',time:'1:00 PM',what:'An afternoon of turmeric, marigolds and laughter',spot:'Alexander Pool',v:'castle',img:'haldi',alt:'The couple at their haldi, among marigolds and a brass urli of lotuses',stk:[['p-haldi-bowl','tl',170],['p-urli','br',190]]},
- {id:'sangeet',day:'Saturday · 23 January',name:'Sangeet',sub:'Ring Ceremony · Cocktail Party',start:'2027-01-23T21:00',end:'2027-01-24T01:00',time:'9:00 PM',what:'Rings, music, dancing and a toast under the disco ball',spot:'Richmond Terrace, Alexander Pool',v:'castle',img:'sangeet',alt:'Tejasv slipping a ring on Yashi beside a champagne tower and a disco ball',flip:1,stk:[['p-champagne','tl',150],['p-disco','tr',140],['p-ring','br',110]]},
- {id:'wedding',wedding:1,day:'Sunday · 24 January',name:'The Wedding',sub:'Sehrabandi · Baraat · Jaymala',start:'2027-01-24T12:00',end:'2027-01-24T17:00',time:'From 12:00 PM',spot:'Roman Circle',v:'park',stk:[['p-chhatri','tl',160],['p-genda','tr',120]],
-  steps:[['12:00 PM','Sehrabandi','The groom is crowned with his sehra','p-safa'],['1:00 PM','Baraat','The procession dances its way in','p-horse'],['3:30 PM','Jaymala','The couple exchange garlands','p-varmala']]},
- {id:'gala',day:'Sunday · 24 January',name:'The Starlit Gala',sub:'An evening under the moon',start:'2027-01-24T21:00',end:'2027-01-25T01:00',time:'9:00 PM',what:'Candlelight, chandeliers and champagne to celebrate the newlyweds',spot:'Golden Pavilion',v:'castle',img:'gala',alt:'The couple embracing before a golden crescent moon, chandelier and candles',flip:1,stk:[['p-moon','tl',150],['p-chandelier','tr',150]]},
- {id:'reception',day:'Wednesday · 27 January',name:'The Reception',sub:'In Lucknow',start:'2027-01-27T21:00',end:'2027-01-28T00:30',time:'9:00 PM',what:'An evening of dinner and blessings to close the celebrations',spot:'',v:'jb',img:'reception',alt:'A sketch of Tejasv twirling Yashi on the dance floor',stk:[['p-chhatri-ivory','tr',150],['p-mono','bl',160]]}
+ {id:'haldi',day:'Saturday · 23 January',name:'Haldi',sub:'The festivities begin',start:'2027-01-23T13:00',end:'2027-01-23T17:00',time:'1 pm onwards',what:'An afternoon of turmeric, marigolds and laughter',spot:'Alexander’s Bath – The Pool',v:'castle',img:'haldi',alt:'The couple at their haldi, among marigolds and a brass urli of lotuses',stk:[['p-haldi-bowl','tl',170],['p-urli','br',190]]},
+ {id:'sangeet',day:'Saturday · 23 January',name:'Sangeet',sub:'Ring Ceremony · Cocktail Party',start:'2027-01-23T21:00',end:'2027-01-24T01:00',time:'9 pm onwards',what:'Rings, music, dancing and a toast under the disco ball',spot:'Richmond Terrace',v:'castle',img:'sangeet',alt:'Tejasv slipping a ring on Yashi beside a champagne tower and a disco ball',flip:1,stk:[['p-champagne','tl',150],['p-disco','tr',140],['p-ring','br',110]]},
+ {id:'wedding',wedding:1,day:'Sunday · 24 January',name:'The Wedding',sub:'Sehrabandi · Baraat · Jaymala',start:'2027-01-24T12:00',end:'2027-01-24T17:00',time:'12 pm onwards',spot:'Roman Circle',v:'park',stk:[['p-chhatri','tl',160],['p-genda','tr',120]],
+  steps:[['12 pm onwards','Sehrabandi','The groom is crowned with his sehra','p-safa'],['1 pm onwards','Baraat','The procession dances its way in','p-horse'],['3:30 pm onwards','Jaymala','The couple exchange garlands','p-varmala']]},
+ {id:'gala',day:'Sunday · 24 January',name:'The Starlit Gala',sub:'An evening under the moon',start:'2027-01-24T21:00',end:'2027-01-25T01:00',time:'9 pm onwards',what:'Candlelight, chandeliers and champagne to celebrate the newlyweds',spot:'Royal Pavilion',v:'castle',img:'gala',alt:'The couple embracing before a golden crescent moon, chandelier and candles',flip:1,stk:[['p-moon','tl',150],['p-chandelier','tr',150]]},
+ {id:'reception',day:'Wednesday · 27 January',name:'The Reception',sub:'In Lucknow',start:'2027-01-27T21:00',end:'2027-01-28T00:30',time:'9 pm onwards',what:'An evening of dinner and blessings to close the celebrations',spot:'',v:'jb',img:'reception',alt:'A sketch of Tejasv twirling Yashi on the dance floor',stk:[['p-chhatri-ivory','tr',150],['p-mono','bl',160]]}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ist=s=>new Date(s+':00+05:30');
@@ -425,7 +425,7 @@ $$('.bi').forEach(el=>{const t=el.textContent;el.setAttribute('aria-label',t);el
 
 /* countdown */
 const tick=()=>{const now=Date.now();const nx=EVENTS.find(e=>ist(e.start)>now);if(!nx){$('#cdNote').textContent='The celebrations have begun';return}
- $('#cdNote').textContent=`until the ${nx.name.replace(/^The /,'')}, ${nx.day.split(' · ')[1]} at ${nx.time.replace('From ','')}`;
+ $('#cdNote').textContent=`until the ${nx.name.replace(/^The /,'')}, ${nx.day.split(' · ')[1]} at ${nx.time.replace(' onwards','')}`;
  const t=Math.max(0,ist(nx.start)-now)/1000;const v=[t/86400,t%86400/3600,t%3600/60,t%60].map(x=>String(Math.floor(x)).padStart(2,'0'));
  ['d','h','m','s'].forEach((k,i)=>$('#cd-'+k).textContent=v[i])};
 tick();setInterval(tick,1000);
@@ -590,7 +590,7 @@ let gateOpen=false;
 
 /* ================= 3. PROGRAMME TAGS ================= */
 {
- const T=[['23 Jan','1:00 PM','Haldi','p-haldi-bowl','haldi'],['23 Jan','9:00 PM','Sangeet','p-ring','sangeet'],['24 Jan','12:00 PM','Sehrabandi','p-safa','wedding'],['24 Jan','1:00 PM','Baraat','p-horse','wedding'],['24 Jan','3:30 PM','Jaymala','p-varmala','wedding'],['24 Jan','9:00 PM','Starlit Gala','p-moon','gala'],['27 Jan','9:00 PM','Reception','p-chhatri-ivory','reception']];
+ const T=[['23 Jan','1 pm onwards','Haldi','p-haldi-bowl','haldi'],['23 Jan','9 pm onwards','Sangeet','p-ring','sangeet'],['24 Jan','12 pm onwards','Sehrabandi','p-safa','wedding'],['24 Jan','1 pm onwards','Baraat','p-horse','wedding'],['24 Jan','3:30 pm onwards','Jaymala','p-varmala','wedding'],['24 Jan','9 pm onwards','Starlit Gala','p-moon','gala'],['27 Jan','9 pm onwards','Reception','p-chhatri-ivory','reception']];
  const box=$('#tags'),svg=box.querySelector('svg');
  box.insertAdjacentHTML('beforeend',T.map(([d,t,n,i,to],k)=>`<div class="tag" data-to="${to}" role="link" tabindex="0" aria-label="${esc(n)}, ${esc(d)} at ${esc(t)}"><img src="img/${i}.webp" alt=""><b>${esc(t)}</b><span>${esc(n)}</span><em>${esc(d)}</em></div>`).join(''));
  svg.innerHTML=T.map(()=>'<line stroke="#a47a2f" stroke-width="1.4"/>').join('');
