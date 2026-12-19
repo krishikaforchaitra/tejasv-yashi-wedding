@@ -340,7 +340,7 @@ footer p{margin:6px 0}
   <canvas id="lights" aria-hidden="true"></canvas>
   <span class="hint">Tap or drag the lights</span>
   <h2 class="big gilt bi">Reach Us</h2>
-  <p class="rv">For directions, stays or anything at all, call or message us.</p>
+  <p class="rv">For directions or anything at all, call or message us.</p>
   <a class="num rv" href="tel:+919415756566">94157 56566</a>
   <div class="acts rv">
     <a class="btn" href="tel:+919415756566">Call</a>
@@ -605,17 +605,17 @@ let gateOpen=false;
 }
 
 /* ================= 3. PROGRAMME TAGS ================= */
-{
+if($('#tags')){
  const T=[['23 Jan','1 pm onwards','Haldi','p-haldi-bowl','haldi'],['23 Jan','9 pm onwards','Sangeet','p-ring','sangeet'],['24 Jan','12 pm onwards','Sehrabandi','p-safa','wedding'],['24 Jan','1 pm onwards','Baraat','p-horse','wedding'],['24 Jan','3:30 pm onwards','Jaymala','p-varmala','wedding'],['24 Jan','9 pm onwards','Starlit Gala','p-moon','gala'],['27 Jan','9 pm onwards','Reception','p-chhatri-ivory','reception']];
  const box=$('#tags'),svg=box.querySelector('svg');
  box.insertAdjacentHTML('beforeend',T.map(([d,t,n,i,to],k)=>`<div class="tag" data-to="${to}" role="link" tabindex="0" aria-label="${esc(n)}, ${esc(d)} at ${esc(t)}"><img src="img/${i}.webp" alt=""><b>${esc(t)}</b><span>${esc(n)}</span><em>${esc(d)}</em></div>`).join(''));
  svg.innerHTML=T.map(()=>'<line stroke="#a47a2f" stroke-width="1.4"/>').join('');
  const els=$$('#tags .tag'),lines=[...svg.querySelectorAll('line')];let S=[],tw=100,th=150;const ptr=tracker();
- const layout=()=>{const cw=box.clientWidth,cl=cw<440?3:cw<700?4:7;tw=Math.min(128,cw/cl-10);
+ const layout=()=>{const cw=box.clientWidth,cl=Math.min(cw<440?3:cw<700?4:7,els.length);tw=Math.min(128,cw/cl-10);
   els.forEach(el=>{el.style.width=tw+'px'});th=Math.max(...els.map(el=>el.offsetHeight));
   const L0=34,rodY=14;let maxY=0,row=0,k=0;const place=[];
   for(let i=0;i<els.length;i++){const cnt=row%2?cl-1:cl;place.push([row,k+(row%2?.5:0)]);if(++k>=cnt){k=0;row++}}
-  S=els.map((el,i)=>{const[row,col]=place[i],ax=(col+.5)*cw/cl,L=L0+row*(th+14)+(cl===7?(i%2)*54:0);
+  S=els.map((el,i)=>{const[row,col]=place[i],ax=(col+.5)*cw/cl,L=L0+row*(th+14)+(cl>4?(i%2)*54:0);
    const o=S[i];maxY=Math.max(maxY,rodY+L+th);
    return{el,ax,ay:rodY,L,x:o?ax+clamp(o.x-o.ax,-40,40):ax,y:rodY+L,vx:o?o.vx:(Math.random()-.5)*2.4,vy:0,ang:o?o.ang:0,av:0,grab:false,gx:0,gy:0,dn:null}});
   box.style.height=(maxY+30)+'px'};
@@ -678,7 +678,7 @@ let gateOpen=false;
 }
 
 /* ================= 5. CANDLES ================= */
-{
+if($('#candles')){
  const cv=$('#candles'),sec=$('#gala');let c,W,H,C=[],smoke=[],lastY=scrollY,sw=0;const ptr=tracker();
  const build=()=>{({c,w:W,h:H}=fit(cv));const n=clamp(Math.round(W/105),4,11);C=[];
   for(let i=0;i<n;i++){const x=(i+.5)*W/n+(Math.random()-.5)*W/n*.3,h=56+Math.random()*80,w=22+Math.random()*14;
